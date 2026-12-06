@@ -15,6 +15,7 @@ int main(void) {
 
     int status = EXIT_SUCCESS;
     while (scanf("%31s", cmd) == 1) {
+        // Условие гарантирует корректный ввод, поэтому проверки будут пропущены
         if (strcmp(cmd, "INSERT") == 0) {
             int32_t key;
             scanf("%" SCNd32, &key);
