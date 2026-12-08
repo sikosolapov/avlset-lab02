@@ -17,6 +17,9 @@ struct AvlSet {
 AvlSet *avlset_create(void) {
     return calloc(1, sizeof(AvlSet));
 }
+/*
+* Вспомогательные функции для работы с деревом, которые были написаны в рамках ДЗ и на семинарах.
+*/
 // Из ДЗ код для получения размера, высоты дерева и суммы ключей в дереве
 static size_t tree_size(const struct node *root) {
     return root ? root-> size : 0 ;
@@ -29,7 +32,8 @@ static int64_t tree_sum(const struct node *root) {
 }
 // Из ДЗ код для обновления высоты, размера и суммы ключей в узле
 static void update_node(struct node *node){
-    int left_height = tree_height(node->left), right_height = tree_height(node->right);
+    int left_height = tree_height(node->left);
+    int right_height = tree_height(node->right);
     node->height = (left_height > right_height ? left_height : right_height) + 1;
     node->size = tree_size(node->left) + tree_size(node->right) + 1;
     node->sum = tree_sum(node->left) + tree_sum(node->right) + node->key;
@@ -221,6 +225,9 @@ static int64_t sum_K2 (struct node const *root, int32_t key, int X){
     }
     return res;
 }
+/*
+* Конец вспомогательных функций для работы с деревом, которые были написаны в рамках ДЗ и на семинарах.
+*/
 
 void avlset_clear(AvlSet *set) {
     if (!set)
